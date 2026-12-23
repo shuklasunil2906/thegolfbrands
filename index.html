@@ -166,6 +166,64 @@
   .checklist li::before{content:"✓";position:absolute;left:14px;top:12px;font-weight:800;color:var(--green2)}
   @media (prefers-color-scheme: dark){ .checklist li::before{color:var(--gold)} }
   @media (max-width:900px){ .signup-grid{grid-template-columns:1fr} }
+  .cart-btn{position:relative;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit}
+  .cart-btn svg{width:18px;height:18px;flex:none}
+  .cart-count{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--gold);color:#1A1405;font-size:12px;font-weight:800;display:grid;place-items:center}
+  .cart-count[hidden]{display:none}
+  .add-btn{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--green2);color:var(--green2);background:transparent;padding:11px 14px;border-radius:999px;font-weight:800;font-size:14.5px;cursor:pointer;text-align:center}
+  @media (prefers-color-scheme: dark){ .add-btn{border-color:var(--gold);color:var(--gold)} }
+  .add-btn.added{background:var(--green);border-color:var(--green);color:#fff}
+  .sl-backdrop{position:fixed;inset:0;background:rgba(8,18,12,.5);opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:40}
+  .sl-backdrop.open{opacity:1;pointer-events:auto}
+  .sl-panel{position:fixed;top:0;right:0;height:100dvh;width:min(400px,94vw);background:var(--bg);color:var(--ink);z-index:41;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,0,0,.18);padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+  .sl-panel[hidden]{display:none}
+  .sl-panel.open{transform:translateX(0)}
+  .sl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+  .sl-head h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:24px;margin:0}
+  .sl-close{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:17px;cursor:pointer;flex:none}
+  .sl-list{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+  .sl-empty{color:var(--muted);font-size:15px;text-align:center;padding:28px 8px;margin:0}
+  .sl-item{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .sl-item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:#F1F2EF}
+  .sl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .sl-info h4{margin:0;font-size:14.5px;line-height:1.3}
+  .sl-meta{font-size:13px;color:var(--muted);font-weight:600}
+  .sl-price{font-weight:800;font-size:14.5px}
+  .sl-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .sl-view{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800;font-size:13.5px;padding:9px 10px;border-radius:999px;min-height:40px;text-align:center}
+  @media (prefers-color-scheme: dark){ .sl-view{background:#EAF0EA;color:#122018} }
+  .sl-remove{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;padding:9px 12px;border-radius:999px;cursor:pointer;min-height:40px}
+  .sl-foot{border-top:1px solid var(--line);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .sl-foot[hidden]{display:none}
+  .sl-foot .lbl{font-size:13.5px;color:var(--muted);font-weight:700}
+  .sl-foot .amt{font-size:19px;font-weight:800}
+  @media (max-width:560px){ .cart-btn .cart-label{display:none} .cart-btn{padding:10px 12px} }
+  .feedback{margin:30px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
+  .feedback h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(26px,4vw,34px);line-height:1;margin:0 0 14px;letter-spacing:-.02em}
+  .feedback-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .feedback-card{border:1px solid var(--line);background:var(--surface2);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+  .feedback-card .stars{color:var(--gold-dark);letter-spacing:2px;font-size:15px;line-height:1}
+  @media (prefers-color-scheme: dark){ .feedback-card .stars{color:var(--gold)} }
+  .feedback-card blockquote{margin:0;font-size:14.5px;line-height:1.55}
+  .feedback-card .who{font-size:13px;color:var(--muted);font-weight:700;margin-top:auto}
+  .feedback-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:15px;padding:18px 8px;margin:0;border:1px dashed var(--line);border-radius:16px;background:var(--surface2)}
+  .feedback-form{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .feedback-form .field{display:flex;flex-direction:column;gap:6px}
+  .feedback-form .field.full{grid-column:1/-1}
+  .feedback-form label{font-size:13px;font-weight:800;letter-spacing:.02em}
+  .feedback-form input[type="text"],.feedback-form textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+  .feedback-form textarea{min-height:84px;resize:vertical}
+  .star-input{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+  .star-input input{position:absolute;opacity:0;width:1px;height:1px}
+  .star-input label{font-size:28px;line-height:1;color:var(--line);cursor:pointer;padding:2px 1px}
+  .star-input label:hover,.star-input label:hover~label{color:var(--gold)}
+  .star-input input:checked~label{color:var(--gold-dark)}
+  @media (prefers-color-scheme: dark){ .star-input input:checked~label{color:var(--gold)} }
+  .star-input input:focus-visible+label{outline:2px solid var(--green2);outline-offset:2px;border-radius:4px}
+  .feedback-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .feedback-submit{appearance:none;border:0;background:var(--green);color:#fff;font:inherit;font-weight:800;font-size:15px;padding:13px 18px;border-radius:999px;cursor:pointer;min-height:48px}
+  .feedback-dm{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:15px;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:48px}
+  @media (max-width:900px){ .feedback-grid{grid-template-columns:1fr} .feedback-form{grid-template-columns:1fr} }
   @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .how{grid-template-columns:1fr} .value-strip{grid-template-columns:1fr} .faq{grid-template-columns:1fr} }
   @media (max-width:560px){ .grid{grid-template-columns:1fr} .hero-card{min-height:460px} .hero-content{padding:22px 18px} .top-links a.hide{ display:none } .filters{top:61px} }
 </style>
@@ -177,6 +235,7 @@
     <nav class="top-links">
       <a href="#shop" class="hide">Shop</a>
       <a href="#privacy" class="hide">Privacy</a>
+      <button type="button" class="cart-btn" id="cartBtn" aria-label="Open my shortlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8z"/><path d="M8.5 10.5V6.8a3.5 3.5 0 0 1 7 0v3.7"/></svg><span class="cart-label">Shortlist</span><span class="cart-count" id="cartCount" hidden>0</span></button>
       <a href="https://www.instagram.com/golfwithsunil" target="_blank" rel="noopener" class="primary">Follow on Instagram ↗</a>
     </nav>
   </div>
@@ -557,13 +616,55 @@
     <p>If this policy changes, the updated version will be posted on this page with a new date. Questions about this policy or the shop: message <a href="https://www.instagram.com/golfwithsunil" target="_blank" rel="noopener">@golfwithsunil on Instagram</a>.</p>
   </section>
 
+  <section class="feedback" id="feedback" aria-label="Customer feedback">
+    <h2>Customer feedback</h2>
+    <div class="feedback-grid" id="feedbackGrid">
+      <p class="feedback-empty">No reviews yet — be the first.</p>
+    </div>
+    <form class="feedback-form" id="feedbackForm">
+      <div class="field">
+        <label for="fbName">Name</label>
+        <input type="text" id="fbName" name="name" autocomplete="name" placeholder="Your name" required />
+      </div>
+      <div class="field">
+        <label for="fbProduct">Product bought</label>
+        <input type="text" id="fbProduct" name="product" placeholder="e.g. Titleist Pro V1 Golf Balls" required />
+      </div>
+      <div class="field full">
+        <label id="fbRatingLabel">Rating</label>
+        <div class="star-input" role="radiogroup" aria-labelledby="fbRatingLabel">
+          <input type="radio" id="star5" name="rating" value="5" required /><label for="star5" title="5 stars" aria-label="5 stars">★</label>
+          <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars" aria-label="4 stars">★</label>
+          <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars" aria-label="3 stars">★</label>
+          <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars" aria-label="2 stars">★</label>
+          <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star" aria-label="1 star">★</label>
+        </div>
+      </div>
+      <div class="field full">
+        <label for="fbComment">Comment</label>
+        <textarea id="fbComment" name="comment" placeholder="How did it work out for you?" required></textarea>
+      </div>
+      <div class="feedback-actions">
+        <button type="submit" class="feedback-submit">Send feedback by email →</button>
+        <a class="feedback-dm" href="https://instagram.com/golfwithsunil" target="_blank" rel="noopener">DM on Instagram ↗</a>
+      </div>
+    </form>
+  </section>
+
   <footer>
-    <p class="footer-links"><a href="#privacy">Privacy Policy</a><a href="#shop">Shop the picks</a><a href="https://www.instagram.com/golfwithsunil" target="_blank" rel="noopener">@golfwithsunil on Instagram ↗</a></p>
+    <p class="footer-links"><a href="#privacy">Privacy Policy</a><a href="#shop">Shop the picks</a><a href="#feedback">Customer feedback</a><a href="https://www.instagram.com/golfwithsunil" target="_blank" rel="noopener">@golfwithsunil on Instagram ↗</a></p>
     <p><strong style="color:var(--ink)">The Golf Brands — thegolfbrands.com</strong> (the Golf With Sunil Shop) — Curated by Sunil Shukla, golf coach in Vancouver, BC • <a href="https://www.instagram.com/golfwithsunil" target="_blank" rel="noopener">@golfwithsunil</a></p>
     <p>Affiliate disclosure: some links on this page are affiliate links — if you buy through them, this shop may earn a commission at no extra cost to you. Prices and availability shown were taken from retailer listings on Dec 22, 2026 and may change; the retailer’s page is the final price.</p>
     <p>Questions about a product? Message me on Instagram. Questions about an order? Contact the retailer you bought from — they have your order number and can help fastest.</p>
   </footer>
 </main>
+
+<div class="sl-backdrop" id="slBackdrop"></div>
+<aside class="sl-panel" id="slPanel" aria-label="My shortlist" hidden>
+  <div class="sl-head"><h2>My shortlist</h2><button type="button" class="sl-close" id="slClose" aria-label="Close shortlist">✕</button></div>
+  <div class="sl-list" id="slList"></div>
+  <div class="sl-foot" id="slFoot" hidden><span class="lbl">Total at retailers</span><span class="amt" id="slTotal">CA$0.00</span></div>
+</aside>
 
 <script>
 /* Muse shopping: opens a product's details in the Muse app showing this page.
@@ -833,6 +934,193 @@
     applyFilters();
   });
   applyFilters();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var KEY = 'tgb-shortlist-v1';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card'));
+  var byId = {};
+  cards.forEach(function(c){ byId[c.getAttribute('data-id')] = c; });
+
+  var list = [];
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(saved)) {
+      var seen = {};
+      list = saved.filter(function(id){
+        if (typeof id !== 'string' || !byId[id] || seen[id]) return false;
+        seen[id] = true;
+        return true;
+      });
+    }
+  } catch (e) { list = []; }
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function fmt(n){ return 'CA$' + n.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function priceOf(card){ return parseFloat(card.getAttribute('data-price')) || 0; }
+  function retailerOf(card){
+    var r = card.querySelector('.retailer');
+    return (r ? r.textContent.trim() : '').replace(/^at\s+/i, '');
+  }
+  function nameOf(card){
+    var h = card.querySelector('h3');
+    return h ? h.textContent.trim() : '';
+  }
+
+  var cartCount = document.getElementById('cartCount');
+  var slList = document.getElementById('slList');
+  var slFoot = document.getElementById('slFoot');
+  var slTotal = document.getElementById('slTotal');
+  var panel = document.getElementById('slPanel');
+  var backdrop = document.getElementById('slBackdrop');
+
+  var addBtns = {};
+  cards.forEach(function(card){
+    var id = card.getAttribute('data-id');
+    var btn = document.createElement('span');
+    btn.className = 'add-btn';
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('tabindex', '0');
+    btn.textContent = '+ Add to shortlist';
+    btn.addEventListener('click', function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      toggle(id);
+    });
+    btn.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        ev.stopPropagation();
+        toggle(id);
+      }
+    });
+    var body = card.querySelector('.card-body');
+    if (body) body.appendChild(btn);
+    addBtns[id] = btn;
+  });
+
+  function toggle(id){
+    var i = list.indexOf(id);
+    if (i === -1) list.push(id); else list.splice(i, 1);
+    save();
+    render();
+  }
+
+  function buildItem(id){
+    var card = byId[id];
+    var item = document.createElement('div');
+    item.className = 'sl-item';
+    var cimg = card.querySelector('img');
+    var img = document.createElement('img');
+    if (cimg) { img.src = cimg.getAttribute('src'); img.alt = cimg.getAttribute('alt') || ''; }
+    item.appendChild(img);
+    var info = document.createElement('div');
+    info.className = 'sl-info';
+    var h = document.createElement('h4');
+    h.textContent = nameOf(card);
+    info.appendChild(h);
+    var meta = document.createElement('div');
+    meta.className = 'sl-meta';
+    meta.textContent = 'at ' + retailerOf(card);
+    info.appendChild(meta);
+    var pr = document.createElement('div');
+    pr.className = 'sl-price';
+    pr.textContent = fmt(priceOf(card));
+    info.appendChild(pr);
+    var actions = document.createElement('div');
+    actions.className = 'sl-actions';
+    var view = document.createElement('a');
+    view.className = 'sl-view';
+    view.href = card.getAttribute('href');
+    view.target = '_blank';
+    view.rel = 'noopener';
+    view.textContent = 'View at ' + retailerOf(card) + ' →';
+    var rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'sl-remove';
+    rm.textContent = 'Remove';
+    rm.setAttribute('aria-label', 'Remove ' + nameOf(card) + ' from shortlist');
+    rm.addEventListener('click', function(){ toggle(id); });
+    actions.appendChild(view);
+    actions.appendChild(rm);
+    info.appendChild(actions);
+    item.appendChild(info);
+    return item;
+  }
+
+  function render(){
+    cartCount.textContent = list.length;
+    cartCount.hidden = list.length === 0;
+    Object.keys(addBtns).forEach(function(id){
+      var inList = list.indexOf(id) !== -1;
+      addBtns[id].classList.toggle('added', inList);
+      addBtns[id].textContent = inList ? '✓ In shortlist' : '+ Add to shortlist';
+    });
+    slList.innerHTML = '';
+    if (list.length === 0) {
+      var p = document.createElement('p');
+      p.className = 'sl-empty';
+      p.textContent = 'Your shortlist is empty.';
+      slList.appendChild(p);
+      slFoot.hidden = true;
+      return;
+    }
+    var total = 0;
+    list.forEach(function(id){
+      total += priceOf(byId[id]);
+      slList.appendChild(buildItem(id));
+    });
+    slTotal.textContent = fmt(total);
+    slFoot.hidden = false;
+  }
+
+  var closeTimer = null;
+  function openPanel(){
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    panel.hidden = false;
+    backdrop.classList.add('open');
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ panel.classList.add('open'); });
+    });
+  }
+  function closePanel(){
+    if (panel.hidden) return;
+    panel.classList.remove('open');
+    backdrop.classList.remove('open');
+    closeTimer = setTimeout(function(){ panel.hidden = true; closeTimer = null; }, 280);
+  }
+  document.getElementById('cartBtn').addEventListener('click', openPanel);
+  document.getElementById('slClose').addEventListener('click', closePanel);
+  backdrop.addEventListener('click', closePanel);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePanel(); });
+
+  render();
+})();
+</script>
+<script>
+(function(){
+  var form = document.getElementById('feedbackForm');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fbName').value.trim();
+    var product = document.getElementById('fbProduct').value.trim();
+    var comment = document.getElementById('fbComment').value.trim();
+    var ratingEl = form.querySelector('input[name="rating"]:checked');
+    var rating = ratingEl ? ratingEl.value : '';
+    if(!name || !product || !rating || !comment){
+      form.reportValidity();
+      return;
+    }
+    var subject = 'Shop feedback';
+    var body = 'Name: ' + name + '\n'
+      + 'Product bought: ' + product + '\n'
+      + 'Rating: ' + rating + ' / 5 stars\n'
+      + 'Comment: ' + comment;
+    window.location.href = 'mailto:Shuklasunil2906@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
 })();
 </script>
 </body>
