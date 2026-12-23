@@ -96,10 +96,16 @@
   .value-card h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;margin:0 0 10px;line-height:1.05}
   .value-card p, .value-card li{font-size:15px;line-height:1.6}
   .value-card ul{margin:10px 0 0;padding-left:18px}
-  .faq{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0 8px}
-  .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
-  .faq-item h4{margin:0 0 6px;font-size:15px}
-  .faq-item p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+  .faq{display:flex;flex-direction:column;gap:10px;margin:14px 0 8px}
+  .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .faq-q{appearance:none;width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:700;font-size:15.5px;text-align:left;padding:16px;cursor:pointer;min-height:44px}
+  .faq-q .faq-icon{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;font-weight:400;line-height:1;color:var(--green2);transition:transform .2s ease}
+  @media (prefers-color-scheme: dark){ .faq-q .faq-icon{color:var(--gold)} }
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-a{display:none;padding:0 16px 16px}
+  .faq-item.open .faq-a{display:block}
+  .faq-a p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+  @media (prefers-reduced-motion: reduce){ .faq-q .faq-icon{transition:none} }
   .policy{margin:30px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
   .policy h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(26px,4vw,34px);line-height:1;margin:0 0 8px;letter-spacing:-.02em}
   .policy .updated{color:var(--muted);font-size:14px;margin:0 0 6px}
@@ -224,7 +230,7 @@
   .feedback-submit{appearance:none;border:0;background:var(--green);color:#fff;font:inherit;font-weight:800;font-size:15px;padding:13px 18px;border-radius:999px;cursor:pointer;min-height:48px}
   .feedback-dm{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:15px;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:48px}
   @media (max-width:900px){ .feedback-grid{grid-template-columns:1fr} .feedback-form{grid-template-columns:1fr} }
-  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .how{grid-template-columns:1fr} .value-strip{grid-template-columns:1fr} .faq{grid-template-columns:1fr} }
+  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .how{grid-template-columns:1fr} .value-strip{grid-template-columns:1fr} }
   @media (max-width:560px){ .grid{grid-template-columns:1fr} .hero-card{min-height:460px} .hero-content{padding:22px 18px} .top-links a.hide{ display:none } .filters{top:61px} }
 </style>
 </head>
@@ -577,11 +583,11 @@
 
   <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:30px;margin:26px 0 4px">Questions</h2>
   <div class="faq">
-    <div class="faq-item"><h4>What’s the most expensive thing here?</h4><p>The Foresight Sports GCQuad Bundle at CA$23,450 — the tour-level launch monitor. The most expensive clubs are the Callaway Apex Ti Fusion irons at CA$2,620.02, the XXIO Prime Royal driver at CA$1,649.99 and the TaylorMade P790 set at CA$1,599.99.</p></div>
-    <div class="faq-item"><h4>Do I pay more through this page?</h4><p>No. You pay the retailer’s normal price whether you use this page or go direct. Any commission on a qualifying purchase comes out of the retailer’s margin, not your pocket.</p></div>
-    <div class="faq-item"><h4>Who ships my order and handles returns?</h4><p>The retailer does — Golf Town, Sport Chek, GlobalGolf, etc. Their shipping, return and warranty policies apply. I never see your payment details.</p></div>
-    <div class="faq-item"><h4>Are you storing or selling the products?</h4><p>No. This is an affiliate storefront only. I don’t hold stock, I’m not the seller, and I have no liability for fulfilment — that’s entirely the retailer’s.</p></div>
-    <div class="faq-item"><h4>Why these 24 products?</h4><p>They span the whole market: the cheapest repeat buys (a $12.97 glove, $29.99 alignment rods, $34.99 balls) through to the most expensive brands in golf — Scotty Cameron, PXG, Mizuno, Honma, XXIO, TaylorMade and Callaway premium lines, plus the $23,450 Foresight GCQuad — all from Canadian stores with CAD pricing.</p></div>
+    <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>What’s the most expensive thing here?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>The Foresight Sports GCQuad Bundle at CA$23,450 — the tour-level launch monitor. The most expensive clubs are the Callaway Apex Ti Fusion irons at CA$2,620.02, the XXIO Prime Royal driver at CA$1,649.99 and the TaylorMade P790 set at CA$1,599.99.</p></div></div>
+    <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>Do I pay more through this page?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>No. You pay the retailer’s normal price whether you use this page or go direct. Any commission on a qualifying purchase comes out of the retailer’s margin, not your pocket.</p></div></div>
+    <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>Who ships my order and handles returns?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>The retailer does — Golf Town, Sport Chek, GlobalGolf, etc. Their shipping, return and warranty policies apply. I never see your payment details.</p></div></div>
+    <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>Are you storing or selling the products?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>No. This is an affiliate storefront only. I don’t hold stock, I’m not the seller, and I have no liability for fulfilment — that’s entirely the retailer’s.</p></div></div>
+    <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>Why these 24 products?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>They span the whole market: the cheapest repeat buys (a $12.97 glove, $29.99 alignment rods, $34.99 balls) through to the most expensive brands in golf — Scotty Cameron, PXG, Mizuno, Honma, XXIO, TaylorMade and Callaway premium lines, plus the $23,450 Foresight GCQuad — all from Canadian stores with CAD pricing.</p></div></div>
   </div>
 
   <section class="policy" id="privacy">
@@ -1120,6 +1126,18 @@
       + 'Rating: ' + rating + ' / 5 stars\n'
       + 'Comment: ' + comment;
     window.location.href = 'mailto:Shuklasunil2906@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
   });
 })();
 </script>
